@@ -1,5 +1,16 @@
 const BLOG_POSTS = [
   {
+    slug: "ia-en-buscadores-caso-safeoil",
+    title: "IA en buscadores: cómo Safe Oil aparece cuando la gente pregunta",
+    category: "IA en buscadores",
+    excerpt: "Caso Safe Oil: contenido bien diagramado, rendimiento y SEO para aparecer en las respuestas de IA. Soluciones personalizadas para todo tipo de rubro.",
+    date: "2026-11-30",
+    dateLabel: "30 de noviembre de 2026",
+    readingTime: "7 min de lectura",
+    image: "assets/safeoil-ia.jpg",
+    tags: ["ia", "buscadores", "seo", "safeoil", "contenido"],
+  },
+  {
     slug: "marketing-digital-y-redes-sociales-para-tu-negocio",
     title: "Marketing digital y redes sociales con mkt.digital_carla: el complemento ideal para tu ecommerce",
     category: "Marketing digital",
