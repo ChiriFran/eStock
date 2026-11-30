@@ -12,7 +12,7 @@ const BLOG_POSTS = [
   },
   {
     slug: "marketing-digital-y-redes-sociales-para-tu-negocio",
-    title: "Marketing digital y redes sociales con mkt.digital_carla: el complemento ideal para tu ecommerce",
+    title: "Marketing digital y redes sociales con mkt.digital_estudio: el complemento ideal para tu ecommerce",
     category: "Marketing digital",
     excerpt: "Sumá estrategia de redes, contenido y publicidad a tu tienda online para atraer más clientes y vender mejor, junto al equipo de mkt.digital.",
     date: "2026-10-15",
