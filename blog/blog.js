@@ -78,6 +78,8 @@ const BLOG_POSTS = [
   },
 ];
 
+const HOME_FEATURED_SLUG = "marketing-digital-y-redes-sociales-para-tu-negocio";
+
 function shortRead(post) {
   return post.readingTime.replace(" de lectura", "");
 }
@@ -121,16 +123,45 @@ function homeFeaturedCard(post, assetPrefix, postPrefix) {
   </article>`;
 }
 
-function homeSideCard(post, assetPrefix, postPrefix) {
+function homePreviewCard(post, assetPrefix, postPrefix) {
   const href = `${postPrefix}${post.slug}.html`;
-  return `<a class="blog-side" href="${href}">
-    <div class="blog-side__body">
+  return `<a class="blog-preview-card" href="${href}">
+    <span class="blog-preview-card__media">
+      <img src="${assetPrefix}${post.image}" alt="" loading="lazy">
+      <span class="blog-preview-card__arrow" aria-hidden="true">↗</span>
+    </span>
+    <span class="blog-preview-card__body">
       <span class="blog-tag">${post.category}</span>
-      <h3 class="blog-side__title">${post.title}</h3>
+      <h3 class="blog-preview-card__title">${post.title}</h3>
       <span class="blog-meta"><time datetime="${post.date}">${post.dateLabel}</time><span aria-hidden="true">·</span><span>${shortRead(post)}</span></span>
-    </div>
-    <span class="blog-side__thumb"><img src="${assetPrefix}${post.image}" alt="" loading="lazy"></span>
+    </span>
   </a>`;
+}
+
+function initBlogRail(container) {
+  const track = container.querySelector("[data-blog-rail-track]");
+  const prev = container.querySelector("[data-blog-rail-prev]");
+  const next = container.querySelector("[data-blog-rail-next]");
+  if (!track || !prev || !next) return;
+
+  const step = () => {
+    const card = track.querySelector(".blog-preview-card");
+    if (!card) return track.clientWidth;
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    return card.getBoundingClientRect().width + gap;
+  };
+
+  const syncButtons = () => {
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth - 1);
+    prev.disabled = track.scrollLeft <= 1;
+    next.disabled = track.scrollLeft >= maxScroll;
+  };
+
+  prev.addEventListener("click", () => track.scrollBy({ left: -step() }));
+  next.addEventListener("click", () => track.scrollBy({ left: step() }));
+  track.addEventListener("scroll", syncButtons, { passive: true });
+  window.addEventListener("resize", syncButtons);
+  syncButtons();
 }
 
 function renderHomeFeatured(container, posts) {
@@ -138,14 +169,30 @@ function renderHomeFeatured(container, posts) {
   const inBlog = window.location.pathname.includes("/blog/");
   const assetPrefix = inBlog ? "../" : "./";
   const postPrefix = inBlog ? "./posts/" : "./blog/posts/";
-  const [featured, ...rest] = posts;
+  const featured = posts.find((post) => post.slug === HOME_FEATURED_SLUG) || posts[0];
+  const rest = posts.filter((post) => post.slug !== featured.slug);
+
   container.innerHTML =
     homeFeaturedCard(featured, assetPrefix, postPrefix) +
-    `<div class="home-blog-sides">${rest.map((post) => homeSideCard(post, assetPrefix, postPrefix)).join("")}</div>`;
+    `<section class="home-blog-rail" aria-label="Más artículos del blog">
+      <div class="home-blog-rail__head">
+        <p class="home-blog-rail__label">Seguir leyendo <span>${rest.length} artículos</span></p>
+        <div class="home-blog-rail__nav">
+          <button class="home-blog-rail__btn" type="button" data-blog-rail-prev aria-label="Ver artículos anteriores">←</button>
+          <button class="home-blog-rail__btn" type="button" data-blog-rail-next aria-label="Ver artículos siguientes">→</button>
+        </div>
+      </div>
+      <div class="home-blog-rail__track" data-blog-rail-track tabindex="0" role="region" aria-label="Artículos del blog">
+        ${rest.map((post) => homePreviewCard(post, assetPrefix, postPrefix)).join("")}
+      </div>
+      <p class="home-blog-rail__hint" aria-hidden="true">Deslizá para ver más artículos →</p>
+    </section>`;
+
+  initBlogRail(container);
 }
 
 function initBlog() {
-  renderHomeFeatured(document.querySelector("[data-featured-posts]"), BLOG_POSTS.slice(0, 3));
+  renderHomeFeatured(document.querySelector("[data-featured-posts]"), BLOG_POSTS);
   const grid = document.querySelector("[data-post-grid]");
   if (!grid) return;
   const filters = document.querySelector("[data-blog-filters]");
