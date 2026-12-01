@@ -654,13 +654,8 @@ gsap.from(".requirements-footer", {
   },
 });
 
-/* =========================
-   CLIENTES SECTION
-========================= */
-/* Desktop (con SplitType como tu hero) */
 ScrollTrigger.matchMedia({
   "(min-width: 769px)": function () {
-    // dividir texto
     const clientesTitle = new SplitType(".clientes-title", {
       types: "words",
     });
@@ -678,15 +673,23 @@ ScrollTrigger.matchMedia({
     });
 
     clientesTl
-      // título
-      .from(clientesTitle.words, {
+      .from(".clientes-eyebrow", {
         opacity: 0,
-        y: 35,
-        stagger: 0.06,
-        duration: 0.7,
-        ease: "power3.out",
+        y: 14,
+        duration: 0.5,
+        ease: "power2.out",
       })
-      // subtítulo
+      .from(
+        clientesTitle.words,
+        {
+          opacity: 0,
+          y: 35,
+          stagger: 0.06,
+          duration: 0.7,
+          ease: "power3.out",
+        },
+        "-=0.25",
+      )
       .from(
         clientesSubtitle.words,
         {
@@ -698,25 +701,32 @@ ScrollTrigger.matchMedia({
         },
         "-=0.4",
       )
-      // logos
       .from(
-        ".clientes-logos a",
+        ".clientes-status",
         {
           opacity: 0,
-          y: 30,
-          scale: 0.88,
-          filter: "blur(8px)",
-          stagger: 0.18,
-          duration: 0.85,
-          ease: "expo.out",
+          y: 12,
+          duration: 0.4,
+          ease: "power2.out",
         },
         "-=0.3",
+      )
+      .from(
+        ".cliente-card",
+        {
+          opacity: 0,
+          y: 32,
+          scale: 0.96,
+          stagger: 0.14,
+          duration: 0.75,
+          ease: "power3.out",
+        },
+        "-=0.25",
       );
   },
 
-  /* Mobile (más liviano, sin SplitType) */
   "(max-width: 768px)": function () {
-    gsap.from(".clientes-title, .clientes-subtitle", {
+    gsap.from(".clientes-eyebrow, .clientes-title, .clientes-subtitle, .clientes-status", {
       opacity: 0,
       y: 20,
       duration: 0.5,
@@ -729,7 +739,7 @@ ScrollTrigger.matchMedia({
       },
     });
 
-    gsap.from(".clientes-logos a", {
+    gsap.from(".cliente-card", {
       opacity: 0,
       y: 20,
       stagger: 0.12,
@@ -743,29 +753,6 @@ ScrollTrigger.matchMedia({
     });
   },
 });
-
-/* =========================
-   HOVER LOGOS (DESKTOP ONLY)
-========================= */
-if (window.matchMedia("(hover: hover)").matches) {
-  document.querySelectorAll(".clientes-logos img").forEach((logo) => {
-    logo.addEventListener("mouseenter", () => {
-      gsap.to(logo, {
-        scale: 1.06,
-        duration: 0.3,
-        ease: "power2.out",
-      });
-    });
-
-    logo.addEventListener("mouseleave", () => {
-      gsap.to(logo, {
-        scale: 1,
-        duration: 0.3,
-        ease: "power2.out",
-      });
-    });
-  });
-}
 
 /* =========================
    IMPORTADORES CTA SECTION

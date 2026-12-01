@@ -648,47 +648,158 @@
       <div class="home-blog-grid" data-featured-posts></div>
     </section>
 
-    <section class="clientes-section">
+    <section class="clientes-section" aria-labelledby="clientes-title">
       <div class="clientes-container">
-        <h2 class="clientes-title">Negocios que confían en nosotros</h2>
+        <header class="clientes-header">
+          <div class="clientes-heading">
+            <p class="clientes-eyebrow">Proyectos que ya están online</p>
+            <h2 class="clientes-title" id="clientes-title">
+              Negocios que confían en nosotros
+            </h2>
+          </div>
 
-        <p class="clientes-subtitle">
-          Gracias por elegirnos para impulsar sus ventas online
-        </p>
+          <div class="clientes-intro">
+            <p class="clientes-subtitle">
+              Tiendas reales, activas y vendiendo hoy. Conocé cómo cada una
+              convirtió su negocio en una experiencia digital propia.
+            </p>
+            <span class="clientes-status">
+              <span class="clientes-status-dot" aria-hidden="true"></span>
+              Sitios activos
+            </span>
+          </div>
+        </header>
 
         <div class="clientes-logos">
           <a
+            class="cliente-card"
             href="https://www.buenosaireswax.com/"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Visitar Buenos Aires Wax, se abre en una pestaña nueva"
           >
-            <img
-              src="./img/bawax-logo.png"
-              alt="Buenos Aires Wax Vinyl Store"
-            />
+            <div class="cliente-card__media cliente-card__media--wax">
+              <span class="cliente-card__live">
+                <span aria-hidden="true"></span> En vivo
+              </span>
+              <div class="cliente-browser" aria-hidden="true">
+                <div class="cliente-browser__bar">
+                  <span class="cliente-browser__dots">
+                    <i></i><i></i><i></i>
+                  </span>
+                  <span class="cliente-browser__url">buenosaireswax.com</span>
+                </div>
+                <div class="cliente-browser__screen">
+                  <img src="./img/bawax-logo.png" alt="" loading="lazy" />
+                </div>
+              </div>
+              <span class="cliente-card__arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="cliente-card__body">
+              <span class="blog-tag">Tienda de vinilos</span>
+              <h3>Buenos Aires Wax</h3>
+              <p>
+                Catálogo de vinilos, club de suscripciones y beneficios para su
+                comunidad.
+              </p>
+              <span class="cliente-card__foot">
+                <span>buenosaireswax.com</span>
+                <span class="cliente-card__cta"
+                  >Ver sitio <span aria-hidden="true">→</span></span
+                >
+              </span>
+            </div>
           </a>
+
           <a
+            class="cliente-card"
             href="https://www.detroitclassicgallery.com/"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Visitar Detroit Classic Gallery, se abre en una pestaña nueva"
           >
-            <img
-              class="cliente-logo--dark"
-              src="./img/logoMobile.png"
-              alt="Detroit Classic Galery Record"
-            />
+            <div class="cliente-card__media cliente-card__media--dcg">
+              <span class="cliente-card__live">
+                <span aria-hidden="true"></span> En vivo
+              </span>
+              <div class="cliente-browser" aria-hidden="true">
+                <div class="cliente-browser__bar">
+                  <span class="cliente-browser__dots">
+                    <i></i><i></i><i></i>
+                  </span>
+                  <span class="cliente-browser__url">detroitclassicgallery.com</span>
+                </div>
+                <div class="cliente-browser__screen">
+                  <img
+                    class="cliente-logo--dark"
+                    src="./img/logoMobile.png"
+                    alt=""
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+              <span class="cliente-card__arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="cliente-card__body">
+              <span class="blog-tag">Sello musical</span>
+              <h3>Detroit Classic Gallery</h3>
+              <p>
+                Lanzamientos, vinilos y la identidad de un sello nacido de la
+                escena techno.
+              </p>
+              <span class="cliente-card__foot">
+                <span>detroitclassicgallery.com</span>
+                <span class="cliente-card__cta"
+                  >Ver sitio <span aria-hidden="true">→</span></span
+                >
+              </span>
+            </div>
           </a>
+
           <a
+            class="cliente-card"
             href="https://mixingnuts.com.ar/"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Visitar Mixing Nuts, se abre en una pestaña nueva"
           >
-            <span class="cliente-badge">Nuevo lanzamiento</span>
-                        <img
-              class="cliente-logo--color"
-              src="./img/mixinglogo.webp"
-              alt="Mixing Nuts"
-            />
+            <div class="cliente-card__media cliente-card__media--mixing">
+              <span class="cliente-badge">Nuevo lanzamiento</span>
+              <span class="cliente-card__live">
+                <span aria-hidden="true"></span> En vivo
+              </span>
+              <div class="cliente-browser" aria-hidden="true">
+                <div class="cliente-browser__bar">
+                  <span class="cliente-browser__dots">
+                    <i></i><i></i><i></i>
+                  </span>
+                  <span class="cliente-browser__url">mixingnuts.com.ar</span>
+                </div>
+                <div class="cliente-browser__screen">
+                  <img
+                    class="cliente-logo--color"
+                    src="./img/mixinglogo.webp"
+                    alt=""
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+              <span class="cliente-card__arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="cliente-card__body">
+              <span class="blog-tag">Alimentos y delivery</span>
+              <h3>Mixing Nuts</h3>
+              <p>
+                Catálogo, stock y pedidos online para una marca que crece en la
+                Zona Norte.
+              </p>
+              <span class="cliente-card__foot">
+                <span>mixingnuts.com.ar</span>
+                <span class="cliente-card__cta"
+                  >Ver sitio <span aria-hidden="true">→</span></span
+                >
+              </span>
+            </div>
           </a>
         </div>
       </div>
