@@ -560,6 +560,15 @@ p.stat-number {
 }
 
 .clientes-section {
+  --blog-ink: #292827;
+  --blog-muted: #66717d;
+  --blog-line: rgba(41, 40, 39, 0.12);
+  --blog-line-strong: rgba(4, 115, 240, 0.28);
+  --blog-blue: #0473f0;
+  --blog-blue-soft: #e8f2ff;
+  --blog-surface: #ffffff;
+  --blog-shadow: 0 22px 50px -30px rgba(41, 40, 39, 0.4);
+  --blog-shadow-hover: 0 30px 60px -28px rgba(4, 115, 240, 0.4);
   position: relative;
   overflow: hidden;
   padding: 6.5rem 0 7rem;
