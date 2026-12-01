@@ -649,9 +649,15 @@
 
 @media (max-width: 640px) {
   .home-blog-rail__nav { display: none; }
+  .home-blog-rail__track {
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
   .home-blog-rail__hint {
+    position: relative;
+    z-index: 1;
     display: block;
-    margin-top: 0.35rem;
+    margin-top: 0.75rem;
     color: var(--blog-muted);
     font: 0.82rem/1.4 var(--ff-texts);
   }
