@@ -164,6 +164,52 @@ function initBlogRail(container) {
   syncButtons();
 }
 
+function animateHomeBlog() {
+  if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+  if (typeof gsap.registerPlugin === "function") gsap.registerPlugin(ScrollTrigger);
+  const section = document.querySelector(".home-blog-section");
+  if (!section) return;
+
+  const eyebrow = section.querySelector(".home-blog-eyebrow");
+  const heading = section.querySelector(".home-blog-heading h2");
+  const intro = section.querySelector(".home-blog-intro p");
+  const allLink = section.querySelector(".home-blog-all");
+  const featured = section.querySelector(".blog-featured");
+  const railLabel = section.querySelector(".home-blog-rail__label");
+  const previewCards = section.querySelectorAll(".blog-preview-card");
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: section,
+      start: "top 80%",
+    },
+  });
+
+  if (eyebrow) {
+    tl.from(eyebrow, { opacity: 0, y: 14, duration: 0.5, ease: "power2.out" });
+  }
+  if (heading) {
+    tl.from(heading, { opacity: 0, y: 28, duration: 0.65, ease: "power3.out" }, "-=0.25");
+  }
+  if (intro) {
+    tl.from(intro, { opacity: 0, y: 18, duration: 0.5, ease: "power2.out" }, "-=0.35");
+  }
+  if (allLink) {
+    tl.from(allLink, { opacity: 0, y: 12, duration: 0.4, ease: "power2.out" }, "-=0.3");
+  }
+  if (featured) {
+    tl.from(featured, { opacity: 0, y: 32, duration: 0.7, ease: "power3.out" }, "-=0.2");
+  }
+  if (railLabel) {
+    tl.from(railLabel, { opacity: 0, y: 12, duration: 0.4, ease: "power2.out" }, "-=0.35");
+  }
+  if (previewCards.length) {
+    tl.from(previewCards, { opacity: 0, y: 24, stagger: 0.12, duration: 0.55, ease: "power2.out" }, "-=0.25");
+  }
+}
+
 function renderHomeFeatured(container, posts) {
   if (!container) return;
   const inBlog = window.location.pathname.includes("/blog/");
@@ -189,6 +235,9 @@ function renderHomeFeatured(container, posts) {
     </section>`;
 
   initBlogRail(container);
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => animateHomeBlog());
+  });
 }
 
 function initBlog() {
