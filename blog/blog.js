@@ -184,29 +184,30 @@ function animateHomeBlog() {
     scrollTrigger: {
       trigger: section,
       start: "top 80%",
+      once: true,
     },
   });
 
   if (eyebrow) {
-    tl.from(eyebrow, { opacity: 0, y: 14, duration: 0.5, ease: "power2.out" });
+    tl.from(eyebrow, { opacity: 0, y: 10, duration: 0.3, ease: "power2.out" });
   }
   if (heading) {
-    tl.from(heading, { opacity: 0, y: 28, duration: 0.65, ease: "power3.out" }, "-=0.25");
+    tl.from(heading, { opacity: 0, y: 20, duration: 0.4, ease: "power3.out" }, "-=0.15");
   }
   if (intro) {
-    tl.from(intro, { opacity: 0, y: 18, duration: 0.5, ease: "power2.out" }, "-=0.35");
+    tl.from(intro, { opacity: 0, y: 14, duration: 0.3, ease: "power2.out" }, "-=0.25");
   }
   if (allLink) {
-    tl.from(allLink, { opacity: 0, y: 12, duration: 0.4, ease: "power2.out" }, "-=0.3");
+    tl.from(allLink, { opacity: 0, y: 10, duration: 0.25, ease: "power2.out" }, "-=0.2");
   }
   if (featured) {
-    tl.from(featured, { opacity: 0, y: 32, duration: 0.7, ease: "power3.out" }, "-=0.2");
+    tl.from(featured, { opacity: 0, y: 22, duration: 0.45, ease: "power3.out" }, "-=0.15");
   }
   if (railLabel) {
-    tl.from(railLabel, { opacity: 0, y: 12, duration: 0.4, ease: "power2.out" }, "-=0.35");
+    tl.from(railLabel, { opacity: 0, y: 10, duration: 0.25, ease: "power2.out" }, "-=0.25");
   }
   if (previewCards.length) {
-    tl.from(previewCards, { opacity: 0, y: 24, stagger: 0.12, duration: 0.55, ease: "power2.out" }, "-=0.25");
+    tl.from(previewCards, { opacity: 0, y: 16, stagger: 0.08, duration: 0.35, ease: "power2.out" }, "-=0.15");
   }
 }
 

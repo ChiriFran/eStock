@@ -675,62 +675,63 @@ ScrollTrigger.matchMedia({
     clientesTl
       .from(".clientes-eyebrow", {
         opacity: 0,
-        y: 14,
-        duration: 0.5,
+        y: 12,
+        duration: 0.35,
         ease: "power2.out",
       })
       .from(
         clientesTitle.words,
         {
           opacity: 0,
-          y: 35,
-          stagger: 0.06,
-          duration: 0.7,
+          y: 24,
+          stagger: 0.04,
+          duration: 0.45,
           ease: "power3.out",
         },
-        "-=0.25",
+        "-=0.2",
       )
       .from(
         clientesSubtitle.words,
         {
           opacity: 0,
-          y: 20,
-          stagger: 0.02,
-          duration: 0.5,
-          ease: "power2.out",
-        },
-        "-=0.4",
-      )
-      .from(
-        ".clientes-status",
-        {
-          opacity: 0,
-          y: 12,
-          duration: 0.4,
+          y: 14,
+          stagger: 0.015,
+          duration: 0.35,
           ease: "power2.out",
         },
         "-=0.3",
       )
       .from(
+        ".clientes-status",
+        {
+          opacity: 0,
+          y: 10,
+          scale: 0.96,
+          duration: 0.35,
+          ease: "power2.out",
+        },
+        "-=0.2",
+      )
+      .from(
         ".cliente-card",
         {
           opacity: 0,
-          y: 32,
-          scale: 0.96,
-          stagger: 0.14,
-          duration: 0.75,
+          y: 24,
+          scale: 0.97,
+          stagger: 0.1,
+          duration: 0.5,
           ease: "power3.out",
         },
-        "-=0.25",
+        "-=0.2",
       );
   },
 
   "(max-width: 768px)": function () {
     gsap.from(".clientes-eyebrow, .clientes-title, .clientes-subtitle, .clientes-status", {
       opacity: 0,
-      y: 20,
-      duration: 0.5,
-      stagger: 0.1,
+      y: 16,
+      duration: 0.35,
+      stagger: 0.07,
       ease: "power2.out",
       scrollTrigger: {
         trigger: ".clientes-section",
@@ -741,9 +742,9 @@ ScrollTrigger.matchMedia({
 
     gsap.from(".cliente-card", {
       opacity: 0,
-      y: 20,
-      stagger: 0.12,
-      duration: 0.5,
+      y: 16,
+      stagger: 0.08,
+      duration: 0.35,
       ease: "power2.out",
       scrollTrigger: {
         trigger: ".clientes-logos",
