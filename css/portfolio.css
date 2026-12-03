@@ -649,6 +649,7 @@
 .project-card:nth-child(2) { grid-column: span 1; }
 .project-card:nth-child(3) { grid-column: span 1; }
 .project-card:nth-child(4) { grid-column: span 2; }
+.project-card:nth-child(5) { grid-column: 1 / -1; }
 
 .project-card {
   background: #ffffff;
@@ -737,6 +738,10 @@
 
 .icon-vinyl::before {
   content: "🎵";
+}
+
+.icon-nuts::before {
+  content: "🥜";
 }
 
 .icon-code::before {
@@ -837,6 +842,57 @@
   opacity: 0;
   margin-top: 0;
   pointer-events: none;
+}
+
+/* Tarjeta destacada a todo el ancho (último proyecto) */
+.project-card:nth-child(5) {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-areas:
+    "header details"
+    "list details";
+  column-gap: 2.5rem;
+  row-gap: 0.4rem;
+  align-items: start;
+  padding: 1.6rem 2rem 1.6rem 2.2rem;
+}
+
+.project-card:nth-child(5) .cv-item-header {
+  grid-area: header;
+  margin-bottom: 0;
+}
+
+.project-card:nth-child(5) ul {
+  grid-area: list;
+  max-height: none;
+  opacity: 1;
+  margin-top: 0.55rem;
+}
+
+.project-card:nth-child(5) .card-details {
+  grid-area: details;
+  align-self: stretch;
+  max-height: none;
+  opacity: 1;
+  margin-top: 0;
+  padding-left: 1.5rem;
+  border-left: 1px solid rgba(4, 115, 240, 0.12);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.project-card:nth-child(5):hover ul,
+.project-card:nth-child(5).expanded ul {
+  max-height: none;
+}
+
+.project-card:nth-child(5):hover .card-details,
+.project-card:nth-child(5).expanded .card-details {
+  max-height: none;
+  opacity: 1;
+  margin-top: 0;
+  pointer-events: auto;
 }
 
 .projects-top .contactoBtn {
@@ -958,6 +1014,10 @@
   .project-card:nth-child(n) {
     grid-column: span 1;
   }
+
+  .project-card:nth-child(5) {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 768px) {
@@ -978,6 +1038,45 @@
   .stack-grid .tech-card:nth-child(n),
   .project-card:nth-child(n) {
     grid-column: 1 / -1;
+  }
+
+  .project-card:nth-child(5) {
+    display: block;
+    padding: 1.3rem 1.4rem 1.4rem 1.8rem;
+  }
+
+  .project-card:nth-child(5) .cv-item-header {
+    margin-bottom: 0.65rem;
+  }
+
+  .project-card:nth-child(5) ul {
+    max-height: 0;
+    opacity: 0;
+    margin-top: 0;
+  }
+
+  .project-card:nth-child(5) .card-details {
+    max-height: 120px;
+    opacity: 1;
+    margin-top: 0.6rem;
+    padding-left: 0;
+    border-left: 0;
+    display: block;
+  }
+
+  .project-card:nth-child(5):hover ul,
+  .project-card:nth-child(5).expanded ul {
+    max-height: 140px;
+    opacity: 1;
+    margin-top: 0.5rem;
+  }
+
+  .project-card:nth-child(5):hover .card-details,
+  .project-card:nth-child(5).expanded .card-details {
+    max-height: 0;
+    opacity: 0;
+    margin-top: 0;
+    pointer-events: none;
   }
 
   .tools-chips {
