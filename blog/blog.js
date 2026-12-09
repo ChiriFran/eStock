@@ -1,5 +1,17 @@
 const BLOG_POSTS = [
   {
+    slug: "mixing-nuts-seo-local-ia-en-buscadores",
+    title: "Mixing Nuts: Top 3 en Google y visible en la IA en 60 días",
+    category: "Casos de éxito",
+    categories: ["Casos de éxito", "Marketing digital", "IA en buscadores"],
+    excerpt: "Caso real: en 2 meses, Mixing Nuts posicionó en el Top 3 de Google y apareció como primera opción en la respuesta de IA para una búsqueda clave en Zona Norte.",
+    date: "2026-12-09",
+    dateLabel: "9 de diciembre de 2026",
+    readingTime: "7 min de lectura",
+    image: "img/mixing-nuts-google-ia.jpg",
+    tags: ["seo local", "ia en buscadores", "marketing digital", "casos de exito", "google", "tienda online", "mixing nuts"],
+  },
+  {
     slug: "ia-en-buscadores-caso-safeoil",
     title: "IA en buscadores: cómo Safe Oil aparece cuando la gente pregunta",
     category: "IA en buscadores",
@@ -82,6 +94,14 @@ const HOME_FEATURED_SLUG = "marketing-digital-y-redes-sociales-para-tu-negocio";
 
 function shortRead(post) {
   return post.readingTime.replace(" de lectura", "");
+}
+
+function postCategories(post) {
+  return Array.isArray(post.categories) && post.categories.length ? post.categories : [post.category];
+}
+
+function hasCategory(post, category) {
+  return postCategories(post).includes(category);
 }
 
 function postCard(post) {
@@ -253,7 +273,7 @@ function initBlog() {
     filters.querySelectorAll("button").forEach((item) => item.classList.remove("is-active"));
     button.classList.add("is-active");
     const category = button.dataset.category;
-    renderCards(grid, category === "Todas" ? BLOG_POSTS : BLOG_POSTS.filter((post) => post.category === category));
+    renderCards(grid, category === "Todas" ? BLOG_POSTS : BLOG_POSTS.filter((post) => hasCategory(post, category)));
   });
 }
 
