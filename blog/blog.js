@@ -1,7 +1,7 @@
 const BLOG_POSTS = [
   {
     slug: "mixing-nuts-seo-local-ia-en-buscadores",
-    title: "Mixing Nuts: Top 3 en Google y visible en la IA en 60 días",
+    title: "¿Cómo posicionar una tienda online en Google y en la IA? Caso Mixing Nuts",
     category: "Casos de éxito",
     categories: ["Casos de éxito", "Marketing digital", "IA en buscadores"],
     excerpt: "Caso real: en 2 meses, Mixing Nuts posicionó en el Top 3 de Google y apareció como primera opción en la respuesta de IA para una búsqueda clave en Zona Norte.",
@@ -13,7 +13,7 @@ const BLOG_POSTS = [
   },
   {
     slug: "ia-en-buscadores-caso-safeoil",
-    title: "IA en buscadores: cómo Safe Oil aparece cuando la gente pregunta",
+    title: "¿Cómo hacer que tu marca aparezca en respuestas de IA? Caso Safe Oil",
     category: "IA en buscadores",
     excerpt: "Caso Safe Oil: contenido bien diagramado, rendimiento y SEO para aparecer en las respuestas de IA. Soluciones personalizadas para todo tipo de rubro.",
     date: "2026-11-30",
@@ -24,7 +24,7 @@ const BLOG_POSTS = [
   },
   {
     slug: "marketing-digital-y-redes-sociales-para-tu-negocio",
-    title: "Marketing digital y redes sociales con mkt.digital_estudio: el complemento ideal para tu ecommerce",
+    title: "¿Cómo combinar marketing digital y redes sociales con tu ecommerce?",
     category: "Marketing digital",
     excerpt: "Sumá estrategia de redes, contenido y publicidad a tu tienda online para atraer más clientes y vender mejor, junto al equipo de mkt.digital.",
     date: "2026-10-15",
@@ -35,7 +35,7 @@ const BLOG_POSTS = [
   },
   {
     slug: "bawax-club-comunidad-suscripciones-y-escalado-en-ecommerce",
-    title: "BAWAX Club: convertir una comunidad en una experiencia dentro de tu ecommerce",
+    title: "¿Cómo convertir una comunidad en suscripciones con tu ecommerce? Caso BAWAX",
     category: "Casos de éxito",
     excerpt: "Caso BAWAX: suscripciones automáticas, Mercado Pago y beneficios exclusivos integrados a su tienda online. Más de 60 miembros en solo 3 días.",
     date: "2026-10-15",
@@ -46,7 +46,7 @@ const BLOG_POSTS = [
   },
   {
     slug: "como-organizar-el-stock-de-un-ecommerce",
-    title: "Cómo organizar el stock de tu ecommerce y evitar errores de inventario",
+    title: "¿Cómo organizar el stock de tu ecommerce y evitar errores de inventario?",
     category: "Gestión de stock",
     excerpt: "Un método simple para ordenar inventario, reducir quiebres de stock y vender con información confiable.",
     date: "2026-08-28",
@@ -57,7 +57,7 @@ const BLOG_POSTS = [
   },
   {
     slug: "como-vender-mas-por-internet",
-    title: "Cómo vender más por internet: 10 estrategias para mejorar tu ecommerce",
+    title: "¿Cómo vender más por internet con tu ecommerce? 10 estrategias prácticas",
     category: "Ventas online",
     excerpt: "Diez mejoras concretas para atraer visitas de calidad, generar confianza y convertir más ventas online.",
     date: "2026-08-21",
@@ -68,7 +68,7 @@ const BLOG_POSTS = [
   },
   {
     slug: "tiendanube-vs-tienda-online-personalizada",
-    title: "Tiendanube vs. una tienda online personalizada: ¿qué opción conviene?",
+    title: "¿Tiendanube o una tienda online personalizada: qué opción conviene?",
     category: "Tiendanube",
     excerpt: "Comparamos costos, control, velocidad y posibilidades de crecimiento para elegir con criterio.",
     date: "2026-08-14",
@@ -79,7 +79,7 @@ const BLOG_POSTS = [
   },
   {
     slug: "como-automatizar-pedidos-de-un-ecommerce",
-    title: "Cómo automatizar la gestión de pedidos de un ecommerce",
+    title: "¿Cómo automatizar los pedidos de un ecommerce para ahorrar tiempo y errores?",
     category: "Automatización",
     excerpt: "Qué tareas automatizar primero y cómo diseñar un flujo de pedidos que reduzca trabajo manual.",
     date: "2026-08-07",
