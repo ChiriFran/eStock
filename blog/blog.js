@@ -1,5 +1,17 @@
 const BLOG_POSTS = [
   {
+    slug: "como-crear-contenido-con-ia-para-tu-ecommerce",
+    title: "¿Cómo crear contenido con IA para tu ecommerce? Guía básica para emprendedores",
+    category: "Marketing digital",
+    categories: ["Marketing digital", "IA en buscadores"],
+    excerpt: "Guía práctica para usar la IA como complemento de tu tienda online: qué contenido crear, cómo pedirlo y cómo mantener la voz de tu marca.",
+    date: "2026-12-14",
+    dateLabel: "14 de diciembre de 2026",
+    readingTime: "6 min de lectura",
+    image: "assets/contenido-ig-2v2.png",
+    tags: ["ia", "contenido", "marketing digital", "emprendedores", "ecommerce", "redes sociales"],
+  },
+  {
     slug: "mixing-nuts-seo-local-ia-en-buscadores",
     title: "¿Cómo posicionar una tienda online en Google y en la IA? Caso Mixing Nuts",
     category: "Casos de éxito",
