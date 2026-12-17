@@ -1,5 +1,16 @@
 const BLOG_POSTS = [
   {
+    slug: "lo-que-hay-detras-de-una-tienda-online-gratuita",
+    title: "¿Qué hay detrás de una tienda online gratuita? Lo que conviene mirar antes de elegir",
+    category: "Ecommerce",
+    excerpt: "Empezar gratis puede ser tentador, pero hay límites de SEO, diseño, costos ocultos y rendimiento que conviene evaluar antes de elegir plataforma.",
+    date: "2026-12-17",
+    dateLabel: "17 de diciembre de 2026",
+    readingTime: "6 min de lectura",
+    image: "img/mockup-phone.png",
+    tags: ["tienda online", "ecommerce", "plataformas", "seo", "costos"],
+  },
+  {
     slug: "como-crear-contenido-con-ia-para-tu-ecommerce",
     title: "¿Cómo crear contenido con IA para tu ecommerce? Guía básica para emprendedores",
     category: "Marketing digital",
